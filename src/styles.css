@@ -1,0 +1,76 @@
+/* Z.ai Usage Helper — стили для инжектированных элементов */
+
+/* Countdown рядом с Reset Time — чуть тусклее основного текста */
+.zai-ext-countdown {
+  color: #6f7079;
+  margin-left: 4px;
+}
+
+/* Блок Subscription — карточка в духе страницы */
+.zai-ext-subscription {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.zai-ext-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.zai-ext-sub-label {
+  color: #8d8e99;
+  min-width: 80px;
+  font-weight: 400;
+}
+
+.zai-ext-sub-value {
+  color: #fff;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Бейджи auto-renew / manual */
+.zai-ext-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.zai-ext-badge-auto {
+  background: rgba(76, 175, 80, 0.15);
+  color: #6fcf76;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.zai-ext-badge-manual {
+  background: rgba(141, 142, 153, 0.12);
+  color: #8d8e99;
+  border: 1px solid rgba(141, 142, 153, 0.25);
+}
+
+/* Поддержка светлой темы (на случай если z.ai её включит) */
+@media (prefers-color-scheme: light) {
+  .zai-ext-subscription {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+  .zai-ext-sub-value {
+    color: #1f2937;
+  }
+  .zai-ext-countdown {
+    color: #6b7280;
+  }
+}

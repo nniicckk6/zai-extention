@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build / packaging output
+dist/
+*.zip
+*.crx
+*.xpi
+
+# Logs
+*.log
+
+# Playwright / test artifacts
+.playwright-mcp/
+*-test*.png
+
+# Local env
+.env
+.env.local
