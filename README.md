@@ -42,10 +42,6 @@ frontend leaves on the floor.
   Temporary Add-on** → pick `manifest.json` from the unzipped folder. The
   extension disappears on browser restart.
 
-### Edge Add-ons store
-
-_(link will be added here once published in the Edge store)_.
-
 ### Verify it works
 
 You should see `Reset Time: YYYY-MM-DD HH:MM (in Xh Ym)` under **5 Hours
@@ -137,10 +133,6 @@ popup — только content script на одной странице.
   `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → выбери
   `manifest.json` из распакованной папки. После перезапуска браузера
   расширение пропадёт.
-
-### Edge Add-ons
-
-_(ссылка будет добавлена сюда после публикации в каталоге Edge)_.
 
 ### Проверь что работает
 

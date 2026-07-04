@@ -153,30 +153,38 @@ function inject5hReset(formattedTime, nextResetTs) {
   return true;
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[c]);
+function h(tag, props = {}, children = []) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else el.setAttribute(k, v);
+  }
+  for (const c of children) {
+    if (c == null) continue;
+    el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  return el;
 }
 
-// Returns the same HTML for equal inputs → compare as string to skip writes.
-function buildSubscriptionHtml(sub) {
+function buildSubscriptionRows(sub) {
   const priceStr = typeof sub.actualPrice === 'number' && !Number.isNaN(sub.actualPrice)
     ? `$${sub.actualPrice.toFixed(2)}${sub.billingCycle ? ' / ' + sub.billingCycle : ''}`
     : (sub.billingCycle || '—');
-  const renewBadge = sub.autoRenew === 1
-    ? '<span class="zai-ext-badge zai-ext-badge-auto">auto-renew</span>'
-    : '<span class="zai-ext-badge zai-ext-badge-manual">manual</span>';
-  return `
-    <div class="zai-ext-sub-row"><span class="zai-ext-sub-label">Plan</span>
-      <span class="zai-ext-sub-value">${escapeHtml(sub.productName || '—')}</span></div>
-    <div class="zai-ext-sub-row"><span class="zai-ext-sub-label">Price</span>
-      <span class="zai-ext-sub-value">${escapeHtml(priceStr)}</span></div>
-    <div class="zai-ext-sub-row"><span class="zai-ext-sub-label">Renews</span>
-      <span class="zai-ext-sub-value">${escapeHtml(sub.nextRenewTime || '—')} ${renewBadge}</span></div>
-    <div class="zai-ext-sub-row"><span class="zai-ext-sub-label">Valid</span>
-      <span class="zai-ext-sub-value">${escapeHtml(sub.valid || '—')}</span></div>
-  `.trim();
+  const badgeClass = sub.autoRenew === 1 ? 'zai-ext-badge zai-ext-badge-auto' : 'zai-ext-badge zai-ext-badge-manual';
+  const badgeText = sub.autoRenew === 1 ? 'auto-renew' : 'manual';
+  return [
+    ['Plan', sub.productName],
+    ['Price', priceStr],
+    ['Renews', sub.nextRenewTime, h('span', { class: badgeClass, text: badgeText })],
+    ['Valid', sub.valid],
+  ].map(([label, value, badge]) => h('div', { class: 'zai-ext-sub-row' }, [
+    h('span', { class: 'zai-ext-sub-label', text: label }),
+    h('span', { class: 'zai-ext-sub-value' }, [
+      document.createTextNode(value || '—'),
+      badge,
+    ]),
+  ]));
 }
 
 function injectSubscription(sub) {
@@ -185,17 +193,14 @@ function injectSubscription(sub) {
   const topSection = fiveLi?.parentElement?.parentElement;
   if (!topSection) return false;
 
-  const html = buildSubscriptionHtml(sub);
   let block = topSection.querySelector(`[data-${MARK_SUB}]`);
   if (!block) {
-    block = document.createElement('div');
-    block.className = 'zai-ext-subscription';
-    block.setAttribute(`data-${MARK_SUB}`, '1');
-    block.innerHTML = html;
+    block = h('div', { class: 'zai-ext-subscription', [`data-${MARK_SUB}`]: '1' });
     topSection.appendChild(block);
-  } else if (block.innerHTML !== html) {
-    block.innerHTML = html;
+  } else {
+    block.replaceChildren();
   }
+  block.append(...buildSubscriptionRows(sub));
   return true;
 }
 

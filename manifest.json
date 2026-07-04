@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Z.ai Usage Helper",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shows 5-hour quota reset time, countdown and subscription info on z.ai coding plan usage page.",
   "host_permissions": [
     "https://z.ai/*",
@@ -26,7 +26,13 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "zai-usage-helper@nniicckk",
-      "strict_min_version": "115.0"
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "120.0"
     }
   }
 }
