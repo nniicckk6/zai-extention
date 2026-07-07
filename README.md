@@ -1,5 +1,10 @@
 # Z.ai Usage Helper
 
+[![Install on Firefox](https://img.shields.io/badge/Install_on-Firefox-FF7139?style=for-the-badge&logo=firefox&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/z-ai-usage-helper/)
+[![Download zip](https://img.shields.io/badge/Download-GitHub_Release-181717?style=for-the-badge&logo=github&logoColor=white)](../../releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](./LICENSE)
+[![Firefox add-on version](https://img.shields.io/amo/v/z-ai-usage-helper?label=Firefox%20version)](https://addons.mozilla.org/en-US/firefox/addon/z-ai-usage-helper/)
+
 A small browser extension that fills in data the **z.ai GLM Coding Plan usage
 page** fetches but doesn't render — most notably the **reset time for the
 5-hour quota** (and a live countdown), plus a subscription summary block.
@@ -34,13 +39,13 @@ frontend leaves on the floor.
 
 ### Firefox
 
-- **From the add-ons store (recommended, permanent):** _(link will be added
-  here once published in [addons.mozilla.org](https://addons.mozilla.org))_.
-- **Sideloading (temporary, until the AMO listing is live):** Firefox requires
-  all extensions to be signed, so an unsigned load only sticks for the current
-  browser session. Open `about:debugging#/runtime/this-firefox` → **Load
-  Temporary Add-on** → pick `manifest.json` from the unzipped folder. The
-  extension disappears on browser restart.
+- **From the add-ons store (recommended, permanent):**
+  [**Install from addons.mozilla.org →**](https://addons.mozilla.org/en-US/firefox/addon/z-ai-usage-helper/)
+- **Sideloading (temporary, for testing):** Firefox requires all extensions to
+  be signed, so an unsigned load only sticks for the current browser session.
+  Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** →
+  pick `manifest.json` from the unzipped folder. The extension disappears on
+  browser restart.
 
 ### Verify it works
 
@@ -124,15 +129,13 @@ popup — только content script на одной странице.
 
 ### Firefox
 
-- **Из каталога дополнений (рекомендуется, перманентно):** _(ссылка будет
-  добавлена сюда после публикации на
-  [addons.mozilla.org](https://addons.mozilla.org))_.
-- **Установка вручную (временно, пока нет страницы в AMO):** Firefox требует
-  обязательной подписи для всех расширений, поэтому неподписанная установка
-  работает только до перезапуска браузера. Открой
-  `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → выбери
-  `manifest.json` из распакованной папки. После перезапуска браузера
-  расширение пропадёт.
+- **Из каталога дополнений (рекомендуется, перманентно):**
+  [**Установить с addons.mozilla.org →**](https://addons.mozilla.org/en-US/firefox/addon/z-ai-usage-helper/)
+- **Установка вручную (временно, для теста):** Firefox требует обязательной
+  подписи для всех расширений, поэтому неподписанная установка работает только
+  до перезапуска браузера. Открой `about:debugging#/runtime/this-firefox` →
+  **Load Temporary Add-on** → выбери `manifest.json` из распакованной папки.
+  После перезапуска браузера расширение пропадёт.
 
 ### Проверь что работает
 
